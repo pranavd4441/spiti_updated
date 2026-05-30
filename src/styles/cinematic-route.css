@@ -1,0 +1,1270 @@
+html,
+body,
+#root {
+  min-height: 100%;
+  background: #030507;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.spiti-story {
+  min-height: 100vh;
+  background: #030507;
+  color: #f8fafc;
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+}
+
+.story-hero,
+.route-story__pin,
+.expedition-summary {
+  isolation: isolate;
+}
+
+.story-hero {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  overflow: hidden;
+  place-items: end start;
+  padding: clamp(22px, 4vw, 52px);
+  background: #030507;
+}
+
+.story-hero__terrain,
+.story-hero__atmosphere,
+.story-hero__shade,
+.story-hero__route-glow {
+  position: absolute;
+  inset: 0;
+}
+
+.story-hero__terrain {
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 22% 18%;
+  filter: saturate(1.08) contrast(1.1) brightness(0.62);
+  transform: scale(1.36);
+  transform-origin: 18% 22%;
+}
+
+.story-hero__atmosphere {
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0.12;
+  mix-blend-mode: screen;
+  filter: blur(1px) saturate(0.7);
+  transform: scale(1.08);
+}
+
+.story-hero__shade {
+  z-index: 3;
+  background:
+    radial-gradient(ellipse at 38% 35%, rgba(245, 158, 11, 0.16), transparent 18rem),
+    radial-gradient(ellipse at 72% 42%, transparent 0 22%, rgba(3, 5, 7, 0.54) 56%, rgba(3, 5, 7, 0.96) 100%),
+    linear-gradient(90deg, rgba(3, 5, 7, 0.95), rgba(3, 5, 7, 0.2) 54%, rgba(3, 5, 7, 0.78)),
+    linear-gradient(180deg, rgba(3, 5, 7, 0.14), transparent 42%, rgba(3, 5, 7, 0.94));
+}
+
+.story-hero__route-glow {
+  z-index: 4;
+  pointer-events: none;
+  background:
+    linear-gradient(112deg, transparent 0 35%, rgba(245, 158, 11, 0.08) 45%, rgba(245, 158, 11, 0.24) 49%, rgba(245, 158, 11, 0.08) 53%, transparent 64%),
+    radial-gradient(circle at 41% 54%, rgba(250, 204, 21, 0.18), transparent 8rem);
+  filter: blur(2px);
+}
+
+.story-hero__content {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  max-width: 820px;
+  gap: 16px;
+  padding-bottom: max(38px, env(safe-area-inset-bottom));
+  color: #fff8df;
+  text-shadow: 0 2px 34px rgba(0, 0, 0, 0.76);
+}
+
+.story-hero__kicker,
+.story-hero__content h1,
+.story-hero__content p {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.story-hero__kicker {
+  color: #facc15;
+  font-size: 0.78rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.story-hero__content h1 {
+  max-width: 8ch;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(4rem, 15vw, 10.5rem);
+  font-weight: 760;
+  line-height: 0.84;
+}
+
+.story-hero__content p {
+  max-width: 39rem;
+  color: rgba(248, 250, 252, 0.78);
+  font-size: clamp(0.96rem, 2.5vw, 1.18rem);
+  line-height: 1.48;
+}
+
+.story-hero__content a {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 16px;
+  border: 1px solid rgba(250, 204, 21, 0.46);
+  border-radius: 8px;
+  color: #0a0b07;
+  background: linear-gradient(180deg, #ffe27a, #f59e0b);
+  box-shadow: 0 0 34px rgba(245, 158, 11, 0.28);
+  font-size: 0.78rem;
+  font-weight: 950;
+  text-decoration: none;
+  text-shadow: none;
+  text-transform: uppercase;
+}
+
+.story-hero__scroll-cue {
+  position: absolute;
+  right: clamp(22px, 4vw, 52px);
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(248, 250, 252, 0.64);
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.story-hero__scroll-cue span {
+  width: 42px;
+  height: 2px;
+  border-radius: 999px;
+  background: #facc15;
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.76);
+}
+
+.route-story {
+  --route-progress: 0;
+  --camera-x: 0vw;
+  --camera-scale: 1;
+  --route-camera-offset: 0px;
+  --route-scale: 1;
+  --route-shift: 0px;
+  position: relative;
+  min-height: 1320vh;
+  background: #030507;
+}
+
+.route-story__pin {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #030507;
+}
+
+.terrain-camera,
+.route-story__terrain,
+.route-story__terrain-grade,
+.route-story__shade,
+.atmosphere {
+  position: absolute;
+  inset: 0;
+}
+
+.terrain-camera {
+  z-index: 1;
+  transform: translate3d(var(--camera-x), 0, 0) scale(var(--camera-scale));
+  transform-origin: 38% 46%;
+  transition: transform 620ms cubic-bezier(0.2, 0.7, 0.22, 1);
+}
+
+.route-story__terrain {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 24% 19%;
+  filter: saturate(1.06) contrast(1.12) brightness(0.42);
+  transform: scale(1.45);
+  transform-origin: 20% 20%;
+  will-change: transform;
+}
+
+.route-story__terrain-grade {
+  z-index: 2;
+  background:
+    radial-gradient(ellipse at 36% 42%, transparent 0 24%, rgba(3, 5, 7, 0.34) 54%, rgba(3, 5, 7, 0.92) 100%),
+    linear-gradient(90deg, rgba(3, 5, 7, 0.72), transparent 28%, rgba(3, 5, 7, 0.86)),
+    linear-gradient(180deg, rgba(3, 5, 7, 0.54), transparent 28%, rgba(3, 5, 7, 0.96));
+}
+
+.route-story__shade {
+  z-index: 4;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(250, 204, 21, 0.1), transparent 12rem),
+    linear-gradient(90deg, rgba(3, 5, 7, 0.9), transparent 18%, transparent 72%, rgba(3, 5, 7, 0.88)),
+    linear-gradient(180deg, rgba(3, 5, 7, 0.62), transparent 34%, rgba(3, 5, 7, 0.86));
+}
+
+.atmosphere {
+  z-index: 5;
+  pointer-events: none;
+}
+
+.atmosphere--atlas {
+  overflow: hidden;
+  opacity: 0.08;
+  mix-blend-mode: screen;
+}
+
+.atmosphere--atlas img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: blur(1px) saturate(0.65);
+}
+
+.atmosphere--fog-one,
+.atmosphere--fog-two,
+.atmosphere--dust,
+.atmosphere--stars,
+.atmosphere--light {
+  opacity: 0;
+  transition: opacity 560ms ease;
+  will-change: transform, opacity;
+}
+
+.atmosphere--fog-one {
+  top: 9vh;
+  height: 28vh;
+  background: linear-gradient(90deg, transparent, rgba(226, 234, 232, 0.32), transparent);
+  filter: blur(23px);
+  mix-blend-mode: screen;
+}
+
+.atmosphere--fog-two {
+  top: 56vh;
+  height: 30vh;
+  background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.2), transparent);
+  filter: blur(28px);
+  mix-blend-mode: screen;
+}
+
+.atmosphere--dust {
+  top: 38vh;
+  height: 38vh;
+  background:
+    radial-gradient(circle at 20% 46%, rgba(231, 216, 181, 0.18), transparent 14rem),
+    linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.16), transparent);
+  filter: blur(22px);
+  mix-blend-mode: screen;
+}
+
+.atmosphere--stars {
+  background-image:
+    radial-gradient(circle, rgba(255, 245, 190, 0.9) 0 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(125, 211, 252, 0.8) 0 1px, transparent 1.4px);
+  background-position: 10% 20%, 80% 18%;
+  background-size: 118px 118px, 176px 176px;
+  mix-blend-mode: screen;
+}
+
+.atmosphere--light {
+  background: radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.24), rgba(250, 204, 21, 0.08) 10rem, transparent 19rem);
+  mix-blend-mode: screen;
+}
+
+.route-story--forest .atmosphere--fog-one,
+.route-story--forest .atmosphere--fog-two,
+.route-story--river .atmosphere--fog-one,
+.route-story--snow .atmosphere--fog-one,
+.route-story--return .atmosphere--fog-one {
+  opacity: 0.72;
+}
+
+.route-story--desert .atmosphere--dust,
+.route-story--village .atmosphere--dust,
+.route-story--bridge .atmosphere--dust,
+.route-story--spiritual .atmosphere--dust {
+  opacity: 0.58;
+}
+
+.route-story--spiritual .atmosphere--light,
+.route-story--bridge .atmosphere--light {
+  opacity: 0.46;
+}
+
+.route-story--lake .atmosphere--stars {
+  opacity: 0.6;
+}
+
+.route-story--lake .atmosphere--light {
+  opacity: 0.34;
+}
+
+.route-story__topline {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  right: max(16px, env(safe-area-inset-right));
+  z-index: 34;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  color: #fff8df;
+  pointer-events: none;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.72);
+}
+
+.route-story__topline span,
+.route-story__topline h2 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.route-story__topline span {
+  color: #facc15;
+  font-size: 0.7rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.route-story__topline h2 {
+  max-width: 12ch;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(1.9rem, 7vw, 5rem);
+  font-weight: 760;
+  line-height: 0.88;
+}
+
+.route-story__progress {
+  display: grid;
+  width: min(28vw, 210px);
+  min-width: 98px;
+  gap: 7px;
+  justify-items: end;
+}
+
+.route-story__progress::before {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(248, 250, 252, 0.24);
+  content: "";
+}
+
+.route-story__progress i {
+  display: block;
+  width: 100%;
+  height: 2px;
+  margin-top: -9px;
+  border-radius: 999px;
+  background: #facc15;
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.78);
+  transform-origin: left center;
+}
+
+.route-story__progress strong {
+  color: #facc15;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: clamp(1.15rem, 4vw, 2.25rem);
+  line-height: 1;
+}
+
+.route-map-shell {
+  position: absolute;
+  top: 10vh;
+  left: 50%;
+  z-index: 14;
+  width: min(42vw, 390px);
+  height: 78vh;
+  min-height: 610px;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.route-map-shell__shadow {
+  position: absolute;
+  inset: 4% -10%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(250, 204, 21, 0.14), transparent 62%);
+  filter: blur(26px);
+}
+
+.route-canvas {
+  position: absolute;
+  top: 3vh;
+  left: 50%;
+  width: min(42vw, 390px);
+  height: 1800px;
+  transform: translate3d(calc(-50% + var(--route-camera-offset)), var(--route-shift), 0) scale(var(--route-scale));
+  transform-origin: 50% 0;
+  transition: transform 520ms cubic-bezier(0.2, 0.7, 0.22, 1);
+  will-change: transform;
+}
+
+.route-svg,
+.route-checkpoints {
+  position: absolute;
+  inset: 0;
+}
+
+.route-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 22px 24px rgba(0, 0, 0, 0.3));
+}
+
+.route-svg__line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.route-svg__line--halo {
+  stroke: rgba(0, 0, 0, 0.6);
+  stroke-width: 14;
+}
+
+.route-svg__line--base {
+  stroke: rgba(235, 239, 238, 0.58);
+  stroke-width: 5.5;
+}
+
+.route-svg__line--progress {
+  stroke: #facc15;
+  stroke-width: 7.5;
+  filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.86)) drop-shadow(0 0 22px rgba(245, 158, 11, 0.45));
+}
+
+.route-checkpoint {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translate(-50%, -50%);
+}
+
+.route-checkpoint__pin {
+  position: relative;
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border: 2px solid rgba(248, 250, 252, 0.68);
+  border-radius: 999px 999px 999px 2px;
+  background: rgba(3, 7, 12, 0.88);
+  box-shadow: 0 0 0 5px rgba(248, 250, 252, 0.05);
+  transform: rotate(-45deg);
+  transition: border-color 260ms ease, background 260ms ease, box-shadow 260ms ease, transform 260ms ease;
+}
+
+.route-checkpoint__pin span {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(248, 250, 252, 0.72);
+}
+
+.route-checkpoint__label {
+  max-width: 10rem;
+  padding: 6px 8px;
+  border: 1px solid rgba(248, 250, 252, 0.12);
+  border-radius: 7px;
+  color: rgba(248, 250, 252, 0.68);
+  background: rgba(3, 7, 12, 0.58);
+  opacity: 0;
+  font-size: 0.68rem;
+  font-weight: 920;
+  line-height: 1;
+  text-transform: uppercase;
+  transform: translateX(-7px);
+  transition: opacity 260ms ease, transform 260ms ease, color 260ms ease, border-color 260ms ease;
+  backdrop-filter: blur(12px);
+}
+
+.route-checkpoint.is-reached .route-checkpoint__pin {
+  border-color: #facc15;
+  background: #facc15;
+  box-shadow:
+    0 0 0 7px rgba(250, 204, 21, 0.12),
+    0 0 24px rgba(250, 204, 21, 0.72);
+}
+
+.route-checkpoint.is-reached .route-checkpoint__pin span {
+  background: #1b1300;
+}
+
+.route-checkpoint.is-active .route-checkpoint__pin {
+  transform: rotate(-45deg) scale(1.22);
+  animation: checkpointPulse 1.45s ease-in-out infinite;
+}
+
+.route-checkpoint.is-active .route-checkpoint__label,
+.route-checkpoint.is-reached .route-checkpoint__label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.route-checkpoint.is-active .route-checkpoint__label {
+  color: #fff8df;
+  border-color: rgba(250, 204, 21, 0.38);
+}
+
+.route-intro-panel,
+.itinerary-card,
+.hotel-card {
+  border: 1px solid rgba(250, 204, 21, 0.23);
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(3, 7, 12, 0.84), rgba(16, 18, 15, 0.62)),
+    radial-gradient(circle at 0 0, rgba(250, 204, 21, 0.12), transparent 13rem);
+  box-shadow: 0 26px 86px rgba(0, 0, 0, 0.44);
+  backdrop-filter: blur(16px) saturate(1.08);
+}
+
+.route-intro-panel {
+  position: absolute;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(28px, env(safe-area-inset-bottom));
+  z-index: 28;
+  display: grid;
+  width: min(32vw, 390px);
+  gap: 10px;
+  padding: 16px;
+}
+
+.route-intro-panel span,
+.route-intro-panel h3,
+.route-intro-panel p,
+.route-intro-panel strong {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.route-intro-panel span {
+  color: #7dd3fc;
+  font-size: 0.72rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.route-intro-panel h3 {
+  color: #fff8df;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 2rem;
+  font-weight: 760;
+  line-height: 0.96;
+}
+
+.route-intro-panel p {
+  color: rgba(248, 250, 252, 0.72);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.route-intro-panel div {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 8px 10px;
+  align-items: center;
+  color: rgba(248, 250, 252, 0.76);
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.route-intro-panel i {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(248, 250, 252, 0.58);
+}
+
+.route-intro-panel i + strong + i {
+  background: #facc15;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.72);
+}
+
+.scene-art {
+  position: absolute;
+  top: 17vh;
+  z-index: 18;
+  width: min(32vw, 410px);
+  height: min(36vh, 330px);
+  min-height: 238px;
+  overflow: hidden;
+  border: 1px solid rgba(248, 250, 252, 0.16);
+  border-radius: 8px;
+  background: #0b0f12;
+  box-shadow: 0 30px 96px rgba(0, 0, 0, 0.48);
+}
+
+.scene-art--right {
+  right: max(34px, env(safe-area-inset-right));
+}
+
+.scene-art--left {
+  left: max(34px, env(safe-area-inset-left));
+}
+
+.scene-art__photo,
+.scene-art__shade {
+  position: absolute;
+  inset: 0;
+}
+
+.scene-art__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.05) contrast(1.05);
+}
+
+.scene-art__shade {
+  background:
+    radial-gradient(ellipse at 54% 30%, transparent 10%, rgba(0, 0, 0, 0.12) 50%, rgba(0, 0, 0, 0.74)),
+    linear-gradient(180deg, transparent 22%, rgba(0, 0, 0, 0.84));
+}
+
+.scene-art__caption {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff8df;
+  font-size: 0.76rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.scene-art__caption svg {
+  color: #facc15;
+}
+
+.cutout {
+  position: absolute;
+  z-index: 16;
+  pointer-events: none;
+  object-fit: cover;
+  filter: saturate(1.05) contrast(1.08) brightness(0.72) drop-shadow(0 30px 46px rgba(0, 0, 0, 0.48));
+  mix-blend-mode: screen;
+}
+
+.cutout--river {
+  left: -7vw;
+  bottom: 4vh;
+  width: min(58vw, 760px);
+  height: min(38vh, 330px);
+  border-radius: 0 8px 8px 0;
+  opacity: 0.74;
+  object-position: center bottom;
+}
+
+.cutout--bridge {
+  right: -6vw;
+  bottom: 2vh;
+  width: min(62vw, 800px);
+  height: min(42vh, 370px);
+  border-radius: 8px 0 0 8px;
+  opacity: 0.78;
+  object-position: center;
+}
+
+.itinerary-card {
+  position: absolute;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  z-index: 30;
+  display: grid;
+  width: min(34vw, 430px);
+  gap: 11px;
+  padding: 15px;
+}
+
+.itinerary-card--right {
+  right: max(34px, env(safe-area-inset-right));
+}
+
+.itinerary-card--left {
+  left: max(34px, env(safe-area-inset-left));
+}
+
+.itinerary-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.itinerary-card__meta span {
+  display: inline-flex;
+  min-height: 26px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  border: 1px solid rgba(125, 211, 252, 0.2);
+  border-radius: 999px;
+  color: #d7fbff;
+  background: rgba(125, 211, 252, 0.08);
+  font-size: 0.68rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.itinerary-card h3,
+.itinerary-card p {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.itinerary-card h3 {
+  color: #fff8df;
+  font-size: 1.12rem;
+  font-weight: 950;
+  line-height: 1.12;
+}
+
+.itinerary-card p {
+  color: rgba(248, 250, 252, 0.72);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.itinerary-card__stats,
+.itinerary-card__pois {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.itinerary-card__stats span,
+.itinerary-card__pois span {
+  display: inline-flex;
+  min-height: 25px;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 850;
+}
+
+.itinerary-card__stats span {
+  border: 1px solid rgba(250, 204, 21, 0.24);
+  color: #fff4ba;
+  background: rgba(250, 204, 21, 0.08);
+}
+
+.itinerary-card__pois span {
+  border: 1px solid rgba(248, 250, 252, 0.12);
+  color: rgba(248, 250, 252, 0.76);
+  background: rgba(248, 250, 252, 0.06);
+}
+
+.itinerary-card__cluster {
+  display: grid;
+  gap: 7px;
+}
+
+.itinerary-card__cluster article {
+  display: grid;
+  gap: 3px;
+  padding: 9px;
+  border: 1px solid rgba(248, 250, 252, 0.1);
+  border-radius: 7px;
+  background: rgba(248, 250, 252, 0.05);
+}
+
+.itinerary-card__cluster strong,
+.itinerary-card__cluster span {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.itinerary-card__cluster strong {
+  color: #facc15;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+}
+
+.itinerary-card__cluster span {
+  color: rgba(248, 250, 252, 0.72);
+  font-size: 0.74rem;
+  line-height: 1.35;
+}
+
+.hotel-card {
+  position: absolute;
+  top: 58vh;
+  z-index: 29;
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  width: min(30vw, 390px);
+  gap: 12px;
+  padding: 13px;
+}
+
+.hotel-card--right {
+  right: max(34px, env(safe-area-inset-right));
+}
+
+.hotel-card--left {
+  left: max(34px, env(safe-area-inset-left));
+}
+
+.hotel-card__icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(250, 204, 21, 0.28);
+  border-radius: 8px;
+  color: #facc15;
+  background: rgba(250, 204, 21, 0.08);
+}
+
+.hotel-card span,
+.hotel-card h3,
+.hotel-card p {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.hotel-card span {
+  color: #7dd3fc;
+  font-size: 0.68rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.hotel-card h3 {
+  margin-top: 3px;
+  color: #fff8df;
+  font-size: 0.98rem;
+  font-weight: 920;
+  line-height: 1.14;
+}
+
+.hotel-card p {
+  margin-top: 6px;
+  color: rgba(248, 250, 252, 0.68);
+  font-size: 0.76rem;
+  line-height: 1.38;
+}
+
+.hotel-card a {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 32px;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
+  padding: 0 10px;
+  border: 1px solid rgba(250, 204, 21, 0.38);
+  border-radius: 7px;
+  color: #0a0b07;
+  background: linear-gradient(180deg, #ffe27a, #f59e0b);
+  font-size: 0.72rem;
+  font-weight: 950;
+  text-decoration: none;
+}
+
+.route-story__compass {
+  position: absolute;
+  right: max(18px, env(safe-area-inset-right));
+  top: 17vh;
+  z-index: 22;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: rgba(248, 250, 252, 0.62);
+  pointer-events: none;
+}
+
+.route-story__compass svg {
+  width: 36px;
+  height: 36px;
+  stroke-width: 1.4;
+}
+
+.route-story__compass span {
+  font-size: 0.78rem;
+  font-weight: 950;
+}
+
+.completion-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 32;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid rgba(250, 204, 21, 0.34);
+  border-radius: 8px;
+  color: #fff8df;
+  background: rgba(3, 7, 12, 0.72);
+  box-shadow: 0 0 46px rgba(250, 204, 21, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  text-transform: uppercase;
+  transform: translate(-50%, -50%) scale(0.92);
+  transition: opacity 380ms ease, transform 380ms ease;
+  backdrop-filter: blur(14px);
+}
+
+.completion-orbit.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.completion-orbit svg {
+  color: #facc15;
+}
+
+.completion-orbit span {
+  font-size: 0.74rem;
+  font-weight: 950;
+}
+
+.expedition-summary {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  overflow: hidden;
+  place-items: center;
+  padding: 24px;
+  background: #030507;
+  color: #fff8df;
+  text-align: center;
+}
+
+.expedition-summary img,
+.expedition-summary__shade {
+  position: absolute;
+  inset: 0;
+}
+
+.expedition-summary img {
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.05) contrast(1.05) brightness(0.6);
+}
+
+.expedition-summary__shade {
+  z-index: 2;
+  background:
+    radial-gradient(ellipse at 50% 32%, rgba(245, 158, 11, 0.18), transparent 22rem),
+    linear-gradient(180deg, rgba(3, 5, 7, 0.7), rgba(3, 5, 7, 0.34) 42%, rgba(3, 5, 7, 0.92));
+}
+
+.expedition-summary__content {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  max-width: 760px;
+  gap: 14px;
+  justify-items: center;
+}
+
+.expedition-summary__content span,
+.expedition-summary__content h2,
+.expedition-summary__content p {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.expedition-summary__content span {
+  color: #facc15;
+  font-size: 0.78rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.expedition-summary__content h2 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(2.6rem, 10vw, 7.4rem);
+  font-weight: 760;
+  line-height: 0.9;
+}
+
+.expedition-summary__content p {
+  max-width: 45rem;
+  color: rgba(248, 250, 252, 0.74);
+  font-size: 0.98rem;
+  line-height: 1.52;
+}
+
+.summary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+  color: rgba(248, 250, 252, 0.8);
+  font-size: 0.78rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.summary-strip i {
+  width: 38px;
+  height: 2px;
+  border-radius: 999px;
+  background: #facc15;
+  box-shadow: 0 0 16px rgba(250, 204, 21, 0.7);
+}
+
+@keyframes checkpointPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 7px rgba(250, 204, 21, 0.12),
+      0 0 24px rgba(250, 204, 21, 0.72);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 13px rgba(250, 204, 21, 0.18),
+      0 0 38px rgba(250, 204, 21, 0.95);
+  }
+}
+
+@media (min-width: 1120px) {
+  .route-map-shell {
+    left: 50%;
+  }
+
+  .scene-art--right {
+    right: 42px;
+  }
+
+  .scene-art--left {
+    left: 42px;
+  }
+}
+
+@media (max-width: 980px) {
+  .route-map-shell {
+    left: 48%;
+    width: min(56vw, 390px);
+  }
+
+  .route-canvas {
+    width: min(56vw, 390px);
+  }
+
+  .scene-art {
+    width: min(40vw, 300px);
+    height: 26vh;
+    min-height: 190px;
+  }
+
+  .itinerary-card,
+  .hotel-card {
+    width: min(42vw, 380px);
+  }
+}
+
+@media (max-width: 759px) {
+  .story-hero {
+    padding: 18px;
+  }
+
+  .story-hero__terrain {
+    object-position: 24% 18%;
+    transform: scale(1.72);
+  }
+
+  .story-hero__content h1 {
+    font-size: clamp(4rem, 20vw, 6.4rem);
+  }
+
+  .story-hero__scroll-cue {
+    display: none;
+  }
+
+  .route-story__topline {
+    gap: 10px;
+  }
+
+  .route-story__topline h2 {
+    max-width: 9ch;
+    font-size: clamp(1.65rem, 9vw, 3.2rem);
+  }
+
+  .route-story__progress {
+    width: 106px;
+  }
+
+  .terrain-camera {
+    transform: translate3d(calc(var(--camera-x) * 0.35), 0, 0) scale(calc(var(--camera-scale) * 1.04));
+  }
+
+  .route-story__terrain {
+    object-position: 22% 18%;
+    transform: scale(1.78);
+  }
+
+  .route-map-shell {
+    top: 13vh;
+    left: 50%;
+    width: min(72vw, 320px);
+    height: 69vh;
+    min-height: 520px;
+  }
+
+  .route-canvas {
+    top: 0;
+    width: min(72vw, 320px);
+    transform: translate3d(calc(-50% + var(--route-camera-offset)), var(--route-shift), 0) scale(0.92);
+  }
+
+  .route-checkpoint__pin {
+    width: 30px;
+    height: 30px;
+  }
+
+  .route-checkpoint__label {
+    max-width: 7.8rem;
+    padding: 6px 7px;
+    font-size: 0.62rem;
+  }
+
+  .scene-art {
+    top: 15vh;
+    width: min(42vw, 176px);
+    height: 21vh;
+    min-height: 150px;
+  }
+
+  .scene-art--right {
+    right: 12px;
+  }
+
+  .scene-art--left {
+    left: 12px;
+  }
+
+  .scene-art__caption {
+    right: 9px;
+    bottom: 9px;
+    left: 9px;
+    font-size: 0.62rem;
+  }
+
+  .cutout {
+    display: none;
+  }
+
+  .route-intro-panel,
+  .itinerary-card,
+  .hotel-card {
+    right: max(12px, env(safe-area-inset-right));
+    left: max(12px, env(safe-area-inset-left));
+    width: auto;
+  }
+
+  .route-intro-panel {
+    bottom: max(22px, env(safe-area-inset-bottom));
+  }
+
+  .itinerary-card {
+    bottom: calc(130px + env(safe-area-inset-bottom));
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .itinerary-card p {
+    display: none;
+  }
+
+  .itinerary-card__cluster {
+    display: none;
+  }
+
+  .hotel-card {
+    top: auto;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    grid-template-columns: 34px 1fr;
+    padding: 11px;
+  }
+
+  .hotel-card__icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .hotel-card p {
+    display: none;
+  }
+
+  .hotel-card a {
+    min-height: 30px;
+    margin-top: 7px;
+  }
+
+  .route-story__compass {
+    display: none;
+  }
+
+  .atmosphere--atlas {
+    opacity: 0.045;
+  }
+}
+
+@media (max-height: 700px) {
+  .scene-art {
+    display: none;
+  }
+
+  .itinerary-card {
+    bottom: calc(118px + env(safe-area-inset-bottom));
+  }
+
+  .itinerary-card__pois {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
